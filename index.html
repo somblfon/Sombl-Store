@@ -711,6 +711,27 @@ img { display:block; max-width:100%; }
       <section class="sec"><div class="si"><div class="svc-list" id="svcListPage"></div></div></section>
     </div>
 
+    <!-- ════════ SERVICE DETAIL ════════ -->
+    <div class="page" id="pg-svcdetail">
+      <div class="pg-back" onclick="goBack()"><i class="fa-solid fa-arrow-right"></i> رجوع</div>
+      <div class="pg-hero"><div class="ph-ico" id="sdIco"></div><h1 id="sdTitle"></h1><p id="sdDesc"></p></div>
+      <section class="sec">
+        <div class="si">
+          <div class="sh"><div class="st"><span class="stbar"></span>اختر الباقة</div></div>
+          <div class="pkg-grid" id="pkgGrid"></div>
+          <br>
+          <div class="sh"><div class="st"><span class="stbar"></span>بيانات الطلب</div></div>
+          <div class="order-form">
+            <div class="fg"><label><i class="fa-solid fa-user"></i> اسمك الكامل</label><input type="text" id="ordName" placeholder="أدخل اسمك..."></div>
+            <div class="fg"><label><i class="fa-brands fa-whatsapp"></i> رقم الواتساب</label><input type="tel" id="ordPhone" placeholder="مثال: 201123185071"></div>
+            <div class="fg" id="ordExtra"></div>
+            <div class="fg"><label><i class="fa-solid fa-note-sticky"></i> ملاحظات (اختياري)</label><textarea id="ordNote" placeholder="أي تفاصيل إضافية..."></textarea></div>
+            <button class="wa-btn" onclick="sendWA()"><i class="fa-brands fa-whatsapp"></i> أرسل طلبك عبر واتساب</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
     <!-- ════════ OFFERS ════════ -->
     <div class="page" id="pg-offers">
       <div class="pg-hero"><div class="ph-ico"><i class="fa-solid fa-tags"></i></div><h1>العروض والتخفيضات</h1><p>أفضل الأسعار لفترة محدودة</p></div>
