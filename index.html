@@ -525,14 +525,18 @@ img { display:block; max-width:100%; }
 
 .pay-logo,.dt-pay-logo{height:48px}
 .pay-logo img,.dt-pay-logo img{width:48px;height:48px;object-fit:contain;border-radius:10px}
-.sl-wrap{margin-bottom:14px}
-#appDesktop .si>.sl-offer,.dt-sl{margin:24px}
-.sl-offer{background:linear-gradient(135deg,var(--maroon),var(--maroon-deep));color:#fff;border-radius:18px;padding:20px 16px;margin-block:12px;text-align:center;border:1px solid #D4AF37}
-.sl-offer h3{color:#F1D27A;font-size:20px;margin-bottom:6px}
-.sl-offer ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0 16px;padding:0}
-.sl-offer li{background:rgba(255,255,255,.12);border-radius:20px;padding:5px 14px;font-size:13px}
-.sl-offer button{background:#fff;color:var(--maroon);border:0;border-radius:12px;padding:11px 24px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer}
 #cartBdg:empty,#dtCartBdg:empty{display:none!important}
+
+.svcx,.dt-svcx,.offer-row,.pay-card,.dt-pay-card,.stat2,.dt-stat,.faq-item,.menu-item{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s;box-shadow:0 6px 18px rgba(80,0,0,.08);animation:rise .6s ease backwards}
+@media (hover:hover){.svcx:hover,.dt-svcx:hover,.offer-row:hover,.pay-card:hover,.dt-pay-card:hover,.stat2:hover,.dt-stat:hover,.faq-item:hover,.menu-item:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(139,0,0,.2)}}
+.svcx:active,.dt-svcx:active,.offer-row:active,.menu-item:active{transform:scale(.97)}
+.svcx,.dt-svcx,.stat2,.dt-stat{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background-image:linear-gradient(135deg,rgba(255,255,255,.18),rgba(212,175,55,.08));border:1px solid rgba(212,175,55,.35)}
+button{transition:transform .2s,filter .2s,box-shadow .2s}
+button:hover{filter:brightness(1.08)}
+button:active{transform:scale(.95)}
+html{scroll-behavior:smooth}
+@keyframes rise{from{opacity:0;translate:0 18px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -616,8 +620,7 @@ img { display:block; max-width:100%; }
         </div>
       </section>
 
-      <div class="si"><div class="sl-offer"><h3>ستارلينك: شهر رصيد مجاني</h3><p>عند التفعيل أو إضافة اشتراك في:</p><ul><li>الأرجنتين</li><li>ساموا</li><li>أوكرانيا</li><li>هندوراس</li></ul><button onclick="openWA('أريد عرض ستارلينك (شهر مجاني)')"><i class="fa-brands fa-whatsapp"></i> اطلب العرض</button></div></div>
-<!-- Offers -->
+      <!-- Offers -->
       <section class="sec fi">
         <div class="si">
           <div class="sh"><div class="st"><span class="stbar"></span>عروض لا تفوت</div></div>
@@ -737,8 +740,7 @@ img { display:block; max-width:100%; }
       <div class="pg-hero"><div class="ph-ico"><i class="fa-solid fa-tags"></i></div><h1>العروض والتخفيضات</h1><p>أفضل الأسعار لفترة محدودة</p></div>
       <section class="sec">
         <div class="si">
-          <div class="sl-wrap"><div class="sl-offer"><h3>ستارلينك: شهر رصيد مجاني</h3><p>عند التفعيل أو إضافة اشتراك في:</p><ul><li>الأرجنتين</li><li>ساموا</li><li>أوكرانيا</li><li>هندوراس</li></ul><button onclick="openWA('أريد عرض ستارلينك (شهر مجاني)')"><i class="fa-brands fa-whatsapp"></i> اطلب العرض</button></div></div>
-<div class="offer-row">
+          <div class="offer-row">
             <div class="offer-band ob1" onclick="openSvc('starlink')"><i class="fa-solid fa-satellite-dish ob-icon-bg"></i><div class="ob-title">خصم 30%<br>على ستارلينك</div><button class="ob-btn">استفد الآن <i class="fa-solid fa-arrow-left"></i></button></div>
             <div class="offer-band ob2" onclick="openSvc('subs')"><i class="fa-solid fa-tv ob-icon-bg"></i><div class="ob-title">اشترك في نتفلكس<br>واحصل على شهر مجاني</div><button class="ob-btn">استفد الآن <i class="fa-solid fa-arrow-left"></i></button></div>
             <div class="offer-band ob3" onclick="openSvc('tiktok')"><i class="fa-brands fa-tiktok ob-icon-bg"></i><div class="ob-title">شحن تيك توك<br>بأفضل الأسعار</div><button class="ob-btn">استفد الآن <i class="fa-solid fa-arrow-left"></i></button></div>
@@ -855,8 +857,7 @@ img { display:block; max-width:100%; }
     <div class="dt-svc-grid" id="dtSvcGrid"></div>
   </div>
 
-  <div class="si"><div class="sl-offer"><h3>ستارلينك: شهر رصيد مجاني</h3><p>عند التفعيل أو إضافة اشتراك في:</p><ul><li>الأرجنتين</li><li>ساموا</li><li>أوكرانيا</li><li>هندوراس</li></ul><button onclick="openWA('أريد عرض ستارلينك (شهر مجاني)')"><i class="fa-brands fa-whatsapp"></i> اطلب العرض</button></div></div>
-<!-- Offers -->
+  <!-- Offers -->
   <div class="dt-sec">
     <div class="dt-sec-hd"><div class="dt-sec-title"><span class="dt-sec-bar"></span>عروض لا تفوت</div></div>
     <div class="dt-offers-grid">
@@ -995,28 +996,32 @@ applyTheme(localStorage.getItem('sb-theme') || 'light');
 
 // ══════════════════════════ SERVICE DATA (full, from brief) ══════════════════════════
 const SVCS = {
-  starlink:{ico:'fa-satellite',title:'ستارلينك',desc:'جميع حلول الإنترنت الفضائي عالي السرعة',color:'#0284C7',
-    sub:['تنشيط أجهزة جديدة','سداد فواتير','توثيق هوية','تغيير دولة','تصفير ديون'],
-    pkgs:[{ico:'fa-satellite-dish',n:'تنشيط جهاز جديد',p:'حسب الطلب',d:'تفعيل كامل'},{ico:'fa-file-invoice-dollar',n:'سداد فاتورة',p:'حسب الفاتورة',d:'سداد فوري'},{ico:'fa-id-card',n:'توثيق هوية',p:'حسب الطلب',d:'توثيق رسمي'},{ico:'fa-earth-africa',n:'تغيير دولة',p:'حسب الطلب',d:'تغيير المنطقة'},{ico:'fa-rotate-left',n:'تصفير ديون',p:'حسب الطلب',d:'تصفير الحساب'}],
+  starlink:{ico:"fa-satellite",title:"ستارلينك",desc:"تنشيط وسداد وحل مشاكل الحسابات",color:"#0284C7",
+    sub:["تنشيط أجهزة جديدة", "سداد فواتير", "توثيق الهوية", "تغيير الدولة ونقل الملكية", "تصفير الديون والغرامات", "استرجاع الإيميلات", "حل مشاكل الحسابات"],
+    pkgs:[{"ico": "fa-satellite-dish", "n": "تنشيط أجهزة جديدة", "p": "حسب الطلب", "d": "خدمة ستارلينك"}, {"ico": "fa-satellite-dish", "n": "سداد فواتير", "p": "حسب الطلب", "d": "خدمة ستارلينك"}, {"ico": "fa-satellite-dish", "n": "توثيق الهوية", "p": "حسب الطلب", "d": "خدمة ستارلينك"}, {"ico": "fa-satellite-dish", "n": "تغيير الدولة ونقل الملكية", "p": "حسب الطلب", "d": "خدمة ستارلينك"}, {"ico": "fa-satellite-dish", "n": "تصفير الديون والغرامات", "p": "حسب الطلب", "d": "خدمة ستارلينك"}, {"ico": "fa-satellite-dish", "n": "استرجاع الإيميلات", "p": "حسب الطلب", "d": "خدمة ستارلينك"}, {"ico": "fa-satellite-dish", "n": "حل مشاكل الحسابات", "p": "حسب الطلب", "d": "خدمة ستارلينك"}],
     extra:`<label><i class="fa-solid fa-hashtag"></i> رقم حساب / جهاز ستارلينك</label><input type="text" placeholder="أدخل رقم الحساب أو الجهاز...">`},
-  cards:{ico:'fa-credit-card',title:'بطاقات مالية',desc:'فيزا وماستركارد وجميع بطاقات الدفع العالمية',color:'#8B0000',
-    sub:['فيزا','ماستركارد','باي بال','كاست','ريدوت باي','باي بت'],
-    pkgs:[{ico:'fa-cc-visa',n:'فيزا',p:'حسب الفئة',d:'افتراضية / فيزيكال'},{ico:'fa-cc-mastercard',n:'ماستركارد',p:'حسب الفئة',d:'دولية'},{ico:'fa-paypal',n:'باي بال',p:'حسب الفئة',d:'PayPal'},{ico:'fa-wallet',n:'كاست',p:'حسب الفئة',d:'Kast'},{ico:'fa-credit-card',n:'ريدوت باي',p:'حسب الفئة',d:'RedotPay'},{ico:'fa-money-bill-wave',n:'باي بت',p:'حسب الفئة',d:'PayBit'}],
+  cards:{ico:"fa-credit-card",title:"البطاقات المالية",desc:"فيزا وماستركارد ومحافظ عالمية",color:"#8B0000",
+    sub:["فيزا Visa", "ماستركارد Mastercard", "باي بال PayPal", "كاست Kast", "ريدوت باي RedotPay", "باي بت Bybit", "ريزون Rizon", "بلازما Plasma"],
+    pkgs:[{"ico": "fa-credit-card", "n": "فيزا Visa", "p": "حسب الطلب", "d": "إصدار وشحن"}, {"ico": "fa-credit-card", "n": "ماستركارد Mastercard", "p": "حسب الطلب", "d": "إصدار وشحن"}, {"ico": "fa-credit-card", "n": "باي بال PayPal", "p": "حسب الطلب", "d": "إصدار وشحن"}, {"ico": "fa-credit-card", "n": "كاست Kast", "p": "حسب الطلب", "d": "إصدار وشحن"}, {"ico": "fa-credit-card", "n": "ريدوت باي RedotPay", "p": "حسب الطلب", "d": "إصدار وشحن"}, {"ico": "fa-credit-card", "n": "باي بت Bybit", "p": "حسب الطلب", "d": "إصدار وشحن"}, {"ico": "fa-credit-card", "n": "ريزون Rizon", "p": "حسب الطلب", "d": "إصدار وشحن"}, {"ico": "fa-credit-card", "n": "بلازما Plasma", "p": "حسب الطلب", "d": "إصدار وشحن"}],
     extra:`<label><i class="fa-solid fa-bag-shopping"></i> نوع البطاقة والفئة المطلوبة</label><input type="text" placeholder="مثال: فيزا افتراضية 50$">`},
-  subs:{ico:'fa-play',title:'اشتراكات',desc:'اشتراكات جميع المنصات الرقمية العالمية',color:'#D4AF37',
-    sub:['ChatGPT','Gemini','Netflix','YouTube','Spotify','Shahid','Coursera','Canva','CapCut','LinkedIn','Microsoft 365'],
-    pkgs:[{ico:'fa-robot',n:'ChatGPT Plus',p:'شهري',d:'OpenAI'},{ico:'fa-star',n:'Gemini Advanced',p:'شهري',d:'Google'},{ico:'fa-tv',n:'Netflix',p:'شهري',d:'حساب مشترك'},{ico:'fa-youtube',n:'YouTube Premium',p:'شهري',d:'بدون إعلانات'},{ico:'fa-spotify',n:'Spotify',p:'شهري',d:'موسيقى بلا حدود'},{ico:'fa-clapperboard',n:'Shahid VIP',p:'شهري',d:'محتوى عربي'},{ico:'fa-graduation-cap',n:'Coursera',p:'شهري',d:'كورسات معتمدة'},{ico:'fa-palette',n:'Canva Pro',p:'شهري',d:'تصميم احترافي'},{ico:'fa-scissors',n:'CapCut Pro',p:'شهري',d:'مونتاج فيديو'},{ico:'fa-linkedin',n:'LinkedIn Premium',p:'شهري',d:'فرص عمل'},{ico:'fa-microsoft',n:'Microsoft 365',p:'شهري',d:'Office كامل'}],
+  subs:{ico:"fa-mobile-screen",title:"اشتراكات التطبيقات",desc:"ذكاء اصطناعي وترفيه وأدوات",color:"#B45309",
+    sub:["ChatGPT Plus", "Gemini Pro", "Netflix", "Shahid", "YouTube Premium", "Spotify", "Coursera Plus", "Canva Pro", "CapCut Pro", "LinkedIn Premium", "Microsoft 365", "NordVPN", "ProtonVPN"],
+    pkgs:[{"ico": "fa-circle-play", "n": "ChatGPT Plus", "p": "حسب الطلب", "d": "اشتراك"}, {"ico": "fa-circle-play", "n": "Gemini Pro", "p": "حسب الطلب", "d": "اشتراك"}, {"ico": "fa-circle-play", "n": "Netflix", "p": "حسب الطلب", "d": "اشتراك"}, {"ico": "fa-circle-play", "n": "Shahid", "p": "حسب الطلب", "d": "اشتراك"}, {"ico": "fa-circle-play", "n": "YouTube Premium", "p": "حسب الطلب", "d": "اشتراك"}, {"ico": "fa-circle-play", "n": "Spotify", "p": "حسب الطلب", "d": "اشتراك"}, {"ico": "fa-circle-play", "n": "Coursera Plus", "p": "حسب الطلب", "d": "اشتراك"}, {"ico": "fa-circle-play", "n": "Canva Pro", "p": "حسب الطلب", "d": "اشتراك"}, {"ico": "fa-circle-play", "n": "CapCut Pro", "p": "حسب الطلب", "d": "اشتراك"}, {"ico": "fa-circle-play", "n": "LinkedIn Premium", "p": "حسب الطلب", "d": "اشتراك"}, {"ico": "fa-circle-play", "n": "Microsoft 365", "p": "حسب الطلب", "d": "اشتراك"}, {"ico": "fa-circle-play", "n": "NordVPN", "p": "حسب الطلب", "d": "اشتراك"}, {"ico": "fa-circle-play", "n": "ProtonVPN", "p": "حسب الطلب", "d": "اشتراك"}],
     extra:`<label><i class="fa-solid fa-envelope"></i> البريد الإلكتروني للاشتراك</label><input type="email" placeholder="example@email.com">`},
-  tiktok:{ico:'fa-brands fa-tiktok',title:'شحن تيك توك',desc:'عملات وهدايا وباقات VIP بأفضل الأسعار',color:'#8B0000',
-    sub:['140 عملة','350 عملة','700 عملة','1,000 عملة','1,400 عملة','3,500 عملة','7,000 عملة','17,500 عملة'],
-    pkgs:[{ico:'fa-coins',n:'140 عملة',p:'اقتصادي',d:'شحن فوري'},{ico:'fa-coins',n:'350 عملة',p:'اقتصادي',d:'شحن فوري'},{ico:'fa-coins',n:'700 عملة',p:'متوسط',d:'شحن فوري'},{ico:'fa-coins',n:'1,000 عملة',p:'متوسط',d:'شحن فوري'},{ico:'fa-coins',n:'1,400 عملة',p:'متوسط',d:'شحن فوري'},{ico:'fa-coins',n:'3,500 عملة',p:'كبير',d:'شحن فوري'},{ico:'fa-coins',n:'7,000 عملة',p:'كبير',d:'شحن فوري'},{ico:'fa-coins',n:'17,500 عملة',p:'أكبر باقة',d:'أفضل قيمة'}],
+  tiktok:{ico:"fa-brands fa-tiktok",title:"شحن عملات تيك توك",desc:"جميع الفئات وشحن فوري",color:"#111111",
+    sub:["جميع الفئات", "شحن فوري"],
+    pkgs:[{"ico": "fa-coins", "n": "جميع الفئات", "p": "حسب الطلب", "d": "عملات تيك توك"}, {"ico": "fa-coins", "n": "شحن فوري", "p": "حسب الطلب", "d": "عملات تيك توك"}],
     extra:`<label><i class="fa-solid fa-at"></i> اسم المستخدم على تيك توك</label><input type="text" placeholder="@username">`},
-  crypto:{ico:'fa-brands fa-bitcoin',title:'عملات رقمية',desc:'بيع وشراء USDT بأمان وسرعة، قطاعي وجملة',color:'#D4AF37',
-    sub:['شراء USDT قطاعي','شراء USDT جملة','بيع USDT قطاعي','بيع USDT جملة'],
-    pkgs:[{ico:'fa-arrow-down',n:'شراء قطاعي',p:'حسب السعر',d:'كميات صغيرة'},{ico:'fa-boxes-stacked',n:'شراء جملة',p:'سعر خاص',d:'كميات كبيرة'},{ico:'fa-arrow-up',n:'بيع قطاعي',p:'حسب السعر',d:'كميات صغيرة'},{ico:'fa-boxes-stacked',n:'بيع جملة',p:'سعر خاص',d:'كميات كبيرة'}],
-    extra:`<label><i class="fa-solid fa-wallet"></i> عنوان محفظتك (Wallet Address)</label><input type="text" placeholder="TRC20 address...">`}
+  crypto:{ico:"fa-coins",title:"العملات الرقمية",desc:"بيع وشراء USDT قطاعي وجملة",color:"#047857",
+    sub:["شراء USDT", "بيع USDT", "جملة (أي كمية)"],
+    pkgs:[{"ico": "fa-coins", "n": "شراء USDT", "p": "حسب الطلب", "d": "أفضل سعر"}, {"ico": "fa-coins", "n": "بيع USDT", "p": "حسب الطلب", "d": "أفضل سعر"}, {"ico": "fa-coins", "n": "جملة (أي كمية)", "p": "حسب الطلب", "d": "أفضل سعر"}],
+    extra:`<label><i class="fa-solid fa-wallet"></i> عنوان محفظتك (Wallet Address)</label><input type="text" placeholder="TRC20 address...">`},
+  bank:{ico:"fa-building-columns",title:"حلول بنكك",desc:"خدمات حسابك البنكي، لصاحب الحساب فقط",color:"#9F1239",
+    sub:["استخراج رقم الحساب", "تغيير الهاتف", "فك الحظر", "استعادة كلمة السر"],
+    pkgs:[{"ico": "fa-building-columns", "n": "استخراج رقم الحساب", "p": "حسب الطلب", "d": "لصاحب الحساب"}, {"ico": "fa-building-columns", "n": "تغيير الهاتف", "p": "حسب الطلب", "d": "لصاحب الحساب"}, {"ico": "fa-building-columns", "n": "فك الحظر", "p": "حسب الطلب", "d": "لصاحب الحساب"}, {"ico": "fa-building-columns", "n": "استعادة كلمة السر", "p": "حسب الطلب", "d": "لصاحب الحساب"}],
+    extra:`<p>لا ترسل كلمة السر أو رمز التحقق (OTP) لأي شخص.</p>`}
 };
-const SVC_ORDER = ['starlink','cards','subs','tiktok','crypto'];
+const SVC_ORDER = ['starlink','cards','subs','tiktok','crypto','bank'];
 
 function iconClass(ico) {
   if (ico.includes('fa-brands') || ico.includes('fa-solid')) return ico;
