@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+    <title>سمبل استور – متجر الخدمات الرقمية</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ===== CSS Variables (Brand Colors) ===== */
+        :root {
+            --primary: #8B0000;
+            --primary-dark: #5c0000;
+            --primary-light: #b31b1b;
+            --beige: #F5F5DC;
+            --beige-light: #fefaf2;
+            --gold: #D4AF37;
+            --gold-light: #f0d080;
+            --dark: #4A2E1B;
+            --text-dark: #2c1a0e;
+            --text-light: #f5ede4;
+            --white: #ffffff;
+            --shadow: 0 8px 30px rgba(139, 0, 0, 0.10);
+            --shadow-hover: 0 12px 40px rgba(139, 0, 0, 0.18);
+            --radius: 24px;
+            --radius-sm: 14px;
+            --transition: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --font-ar: 'Cairo', sans-serif;
+            --font-en: 'Montserrat', sans-serif;
+        }
+
+        /* ===== Reset & Base ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-ar);
+            background: var(--beige-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding-bottom: 80px;
+        }
+
+        .container {
+            max-width: 560px;
+            margin: 0 auto;
+            padding: 0 1.2rem;
+        }
+
+        /* ===== Scrollbar ===== */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: var(--beige); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+
+        /* ===== HEADER (Section 1) ===== */
+        .header {
+            background: rgba(255, 250, 245, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 2px 16px rgba(139,0,0,0.06);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 0.7rem 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.8rem;
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 1.4rem;
+        }
+        .logo-text h1 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+        .logo-text span {
+            display: block;
+            font-size: 0.55rem;
+            font-weight: 500;
+            color: var(--gold);
+            letter-spacing: 2px;
+            font-family: var(--font-en);
+            text-transform: uppercase;
+        }
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .header-actions i {
+            font-size: 1.2rem;
+            color: var(--dark);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .header-actions i:hover {
+            color: var(--primary);
+        }
+
+        /* ===== HERO SECTION (Section 2) ===== */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary), var(--primary-light));
+            border-radius: var(--radius);
+            padding: 2rem 1.5rem;
+            margin: 1.2rem 0;
+            color: var(--white);
+            text-align: center;
+            box-shadow: 0 12px 32px rgba(139,0,0,0.25);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: -40%;
+            right: -20%;
+            width: 200px;
+            height: 200px;
+            background: rgba(212, 175, 55, 0.08);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .hero h2 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 0.4rem;
+            position: relative;
+            z-index: 1;
+        }
+        .hero h2 .highlight {
+            color: var(--gold);
+        }
+        .hero p {
+            opacity: 0.92;
+            font-size: 1rem;
+            margin-bottom: 1.2rem;
+            position: relative;
+            z-index: 1;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: var(--primary-dark);
+            border: none;
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+            font-family: var(--font-ar);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+        }
+        .btn-primary i {
+            font-size: 0.9rem;
+        }
+
+        /* ===== TRUST BADGES (Section 3) ===== */
+        .trust-row {
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            padding: 0.2rem 0 0.8rem;
+            scrollbar-width: none;
+        }
+        .trust-row::-webkit-scrollbar { display: none; }
+        .trust-badge {
+            background: var(--white);
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            white-space: nowrap;
+            color: var(--dark);
+        }
+        .trust-badge i {
+            color: var(--gold);
+            font-size: 0.9rem;
+        }
+
+        /* ===== SECTION TITLES ===== */
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin: 1.8rem 0 1rem;
+        }
+        .section-title h3 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        .section-title a {
+            color: var(--gold);
+            font-size: 0.8rem;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* ===== SERVICES GRID (Section 4) ===== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+        .service-card {
+            background: var(--white);
+            border-radius: var(--radius-sm);
+            padding: 1.2rem 0.8rem;
+            text-align: center;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+            border: 1px solid rgba(212, 175, 55, 0.12);
+            transition: var(--transition);
+            cursor: default;
+        }
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--gold);
+        }
+        .service-card i {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 0.6rem;
+        }
+        .service-card h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+        }
+        .service-card p {
+            font-size: 0.7rem;
+            color: var(--dark);
+            opacity: 0.75;
+        }
+        .service-card.featured {
+            background: linear-gradient(135deg, #fff9f0, #fff3e0);
+            border-right: 4px solid var(--gold);
+            grid-column: span 1;
+        }
+        .service-card.featured i {
+            color: var(--gold);
+        }
+
+        /* ===== PROMO BANNER (Section 5) ===== */
+        .promo-banner {
+            background: linear-gradient(135deg, var(--gold), #e8c84a);
+            border-radius: var(--radius-sm);
+            padding: 1.2rem 1.5rem;
+            margin: 1.5rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            box-shadow: 0 6px 18px rgba(212, 175, 55, 0.25);
+        }
+        .promo-banner .text {
+            font-weight: 700;
+            color: var(--primary-dark);
+            font-size: 0.95rem;
+        }
+        .promo-banner .text i {
+            margin-left: 8px;
+        }
+        .promo-banner .btn-small {
+            background: var(--primary-dark);
+            color: var(--white);
+            border: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font-ar);
+        }
+        .promo-banner .btn-small:hover {
+            background: var(--primary);
+            transform: scale(1.03);
+        }
+
+        /* ===== STEPS (Section 6) ===== */
+        .steps {
+            display: flex;
+            gap: 0.8rem;
+            margin: 1.2rem 0;
+        }
+        .step {
+            background: var(--white);
+            border-radius: var(--radius-sm);
+            padding: 1rem 0.6rem;
+            flex: 1;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            transition: var(--transition);
+        }
+        .step:hover {
+            border-color: var(--gold);
+        }
+        .step .num {
+            background: var(--primary);
+            color: var(--white);
+            width: 30px;
+            height: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 6px;
+        }
+        .step p {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        /* ===== TESTIMONIALS (Section 7) ===== */
+        .testimonials {
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            padding: 0.2rem 0 0.8rem;
+            scrollbar-width: none;
+        }
+        .testimonials::-webkit-scrollbar { display: none; }
+        .testimonial-card {
+            min-width: 200px;
+            background: var(--white);
+            border-radius: var(--radius-sm);
+            padding: 1rem;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+        .testimonial-card .stars {
+            color: var(--gold);
+            font-size: 0.85rem;
+        }
+        .testimonial-card .quote {
+            font-size: 0.8rem;
+            color: var(--dark);
+            margin: 0.4rem 0;
+        }
+        .testimonial-card .name {
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: var(--primary);
+        }
+
+        /* ===== PAYMENT METHODS (Section 8) ===== */
+        .payment-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.2rem;
+            background: var(--white);
+            padding: 0.8rem 1rem;
+            border-radius: 60px;
+            margin: 1.2rem 0;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+        .payment-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.6rem;
+            font-weight: 600;
+            color: var(--dark);
+            gap: 2px;
+        }
+        .payment-item i {
+            font-size: 1.3rem;
+            color: var(--primary);
+        }
+
+        /* ===== FOOTER (Section 9) ===== */
+        .footer {
+            background: var(--dark);
+            color: var(--beige);
+            padding: 1.8rem 1rem;
+            border-radius: var(--radius) var(--radius) 0 0;
+            margin-top: 2.5rem;
+            text-align: center;
+        }
+        .footer .brand {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--gold);
+        }
+        .footer p {
+            font-size: 0.8rem;
+            opacity: 0.8;
+            margin: 0.4rem 0;
+        }
+        .footer .links {
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            margin: 0.6rem 0;
+        }
+        .footer .links a {
+            color: var(--beige);
+            text-decoration: none;
+            font-size: 0.7rem;
+            opacity: 0.7;
+            transition: var(--transition);
+        }
+        .footer .links a:hover {
+            opacity: 1;
+            color: var(--gold);
+        }
+        .footer .social {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 0.8rem 0;
+        }
+        .footer .social a {
+            color: var(--beige);
+            font-size: 1.2rem;
+            opacity: 0.6;
+            transition: var(--transition);
+        }
+        .footer .social a:hover {
+            opacity: 1;
+            color: var(--gold);
+        }
+
+        /* ===== FLOATING WHATSAPP (Section 10) ===== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            background: #25D366;
+            color: var(--white);
+            border-radius: 50px;
+            padding: 10px 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
+            text-decoration: none;
+            z-index: 150;
+            transition: var(--transition);
+            font-family: var(--font-ar);
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 28px rgba(37, 211, 102, 0.45);
+        }
+        .whatsapp-float i {
+            font-size: 1.2rem;
+        }
+
+        /* ===== BOTTOM NAV (App-like) ===== */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 250, 245, 0.95);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-around;
+            padding: 0.5rem 0.8rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.15);
+            z-index: 200;
+        }
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.6rem;
+            color: var(--dark);
+            opacity: 0.5;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .nav-item i {
+            font-size: 1.2rem;
+            margin-bottom: 2px;
+        }
+        .nav-item.active {
+            opacity: 1;
+            color: var(--primary);
+            font-weight: 700;
+        }
+        .nav-item:hover {
+            opacity: 1;
+        }
+
+        /* ===== RESPONSIVE (Tablet & Desktop) ===== */
+        @media (min-width: 768px) {
+            .container {
+                max-width: 720px;
+            }
+            .services-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            .service-card.featured {
+                grid-column: span 1;
+            }
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+        }
+        @media (min-width: 1024px) {
+            .container {
+                max-width: 960px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+    <div class="container header-content">
+        <div class="logo-area">
+            <div class="logo-icon"><i class="fas fa-shopping-cart"></i></div>
+            <div class="logo-text">
+                <h1>سمبل استور</h1>
+                <span>SOMBEL STORE</span>
+            </div>
+        </div>
+        <div class="header-actions">
+            <i class="fas fa-search"></i>
+            <i class="fas fa-bell"></i>
+        </div>
+    </div>
+</header>
+
+<main>
+    <div class="container">
+
+        <!-- ===== HERO SECTION ===== -->
+        <section class="hero">
+            <h2>كل خدماتك <span class="highlight">الرقمية</span> في مكان واحد</h2>
+            <p>ستارلينك – اشتراكات – بطاقات – USDT – ألعاب</p>
+            <button class="btn-primary" onclick="location.href='https://wa.me/249925833517'">
+                استكشف الخدمات <i class="fas fa-arrow-left"></i>
+            </button>
+        </section>
+
+        <!-- ===== TRUST BADGES ===== -->
+        <div class="trust-row">
+            <div class="trust-badge"><i class="fas fa-star"></i> 4.9/5 تقييم العملاء</div>
+            <div class="trust-badge"><i class="fas fa-check-circle"></i> 500+ عميل وثق</div>
+            <div class="trust-badge"><i class="fas fa-headset"></i> دعم فوري 24/7</div>
+            <div class="trust-badge"><i class="fas fa-rocket"></i> تسليم فوري</div>
+        </div>
+
+        <!-- ===== SERVICES GRID ===== -->
+        <div class="section-title">
+            <h3>⭐ خدماتنا المميزة</h3>
+            <a href="#">عرض الكل →</a>
+        </div>
+        <div class="services-grid">
+            <div class="service-card featured">
+                <i class="fas fa-satellite-dish"></i>
+                <h4>ستارلينك</h4>
+                <p>تنشيف – فواتير – توثيق – تصفير</p>
+            </div>
+            <div class="service-card featured">
+                <i class="fas fa-mobile-alt"></i>
+                <h4>اشتراكات التطبيقات</h4>
+                <p>نتفلكس – يوتيوب – سبوتيفاي – شاهد</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-credit-card"></i>
+                <h4>بطاقات مالية</h4>
+                <p>فيزا – ماستركارد – باي بال</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-coins"></i>
+                <h4>USDT بيع وشراء</h4>
+                <p>أي كمية – أفضل سعر</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-gamepad"></i>
+                <h4>شحن الألعاب</h4>
+                <p>فري فاير – ببجي – تيك توك</p>
+            </div>
+        </div>
+
+        <!-- ===== PROMO BANNER ===== -->
+        <div class="promo-banner">
+            <div class="text"><i class="fas fa-fire" style="color:var(--primary-dark);"></i> عرض خاص: 5 شهور ستارلينك بسعر 400 فقط</div>
+            <button class="btn-small" onclick="location.href='https://wa.me/249925833517'">اطلب الآن</button>
+        </div>
+
+        <!-- ===== STEPS ===== -->
+        <div class="section-title"><h3>📌 كيف تطلب؟</h3></div>
+        <div class="steps">
+            <div class="step"><span class="num">1</span><p>اختر الخدمة</p></div>
+            <div class="step"><span class="num">2</span><p>تواصل عبر واتساب</p></div>
+            <div class="step"><span class="num">3</span><p>استلم فوراً</p></div>
+        </div>
+
+        <!-- ===== TESTIMONIALS ===== -->
+        <div class="section-title"><h3>💬 آراء عملائنا</h3></div>
+        <div class="testimonials">
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <div class="quote">"أفضل متجر رقمي في السودان – خدمة سريعة وآمنة"</div>
+                <div class="name">– أحمد محمد</div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <div class="quote">"وثقوا جهاز ستارلينك في أقل من يوم، شكراً لكم!"</div>
+                <div class="name">– سارة علي</div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <div class="quote">"أسعار منافسة وجودة عالية – أنصح بالتعامل معهم"</div>
+                <div class="name">– عمر حسن</div>
+            </div>
+        </div>
+
+        <!-- ===== PAYMENT METHODS ===== -->
+        <div class="section-title"><h3>💳 وسائل الدفع</h3></div>
+        <div class="payment-row">
+            <div class="payment-item"><i class="fas fa-university"></i>بنكك</div>
+            <div class="payment-item"><i class="fas fa-bolt"></i>فوري</div>
+            <div class="payment-item"><i class="fas fa-wallet"></i>ماي كاشي</div>
+            <div class="payment-item"><i class="fas fa-trophy"></i>برافو</div>
+            <div class="payment-item"><i class="fas fa-check-circle"></i>أوكاش</div>
+        </div>
+
+    </div>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+    <div class="container">
+        <div class="brand">سمبل استور</div>
+        <p>📞 واتساب: +249925833517 &nbsp;|&nbsp; 📧 somblfon@gmail.com</p>
+        <p style="font-size:0.7rem;">📍 السودان – عبيد – السوق الكبير شرق بشير فاروق</p>
+        <div class="links">
+            <a href="#">سياسة الخصوصية</a>
+            <a href="#">الشروط والأحكام</a>
+            <a href="#">عن التطبيق</a>
+        </div>
+        <div class="social">
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+            <a href="#"><i class="fab fa-telegram-plane"></i></a>
+        </div>
+        <p style="font-size:0.6rem; opacity:0.5; margin-top:0.8rem;">© 2026 سمبل استور – جميع الحقوق محفوظة</p>
+    </div>
+</footer>
+
+<!-- ===== FLOATING WHATSAPP ===== -->
+<a href="https://wa.me/249925833517" class="whatsapp-float" target="_blank">
+    <i class="fab fa-whatsapp"></i> اطلب الآن
+</a>
+
+<!-- ===== BOTTOM NAV ===== -->
+<div class="bottom-nav">
+    <div class="nav-item active"><i class="fas fa-home"></i>الرئيسية</div>
+    <div class="nav-item"><i class="fas fa-bars"></i>الخدمات</div>
+    <div class="nav-item"><i class="fas fa-shopping-cart"></i>الطلبات</div>
+    <div class="nav-item"><i class="fas fa-user"></i>الحساب</div>
+</div>
+
+<!-- ===== SIMPLE JS FOR INTERACTION ===== -->
+<script>
+    // Bottom nav active state
+    document.querySelectorAll('.nav-item').forEach(item => {
+        item.addEventListener('click', function() {
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+
+    // Smooth scroll for buttons (optional)
+    document.querySelectorAll('.btn-primary, .btn-small').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            // Just a subtle haptic feedback simulation
+            this.style.transform = 'scale(0.96)';
+            setTimeout(() => { this.style.transform = ''; }, 150);
+        });
+    });
+</script>
+
+</body>
+</html>
