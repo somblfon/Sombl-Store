@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>لوحة التحكم — Sombl Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:Cairo,sans-serif;min-height:100vh;color:#2b1210;padding:16px;background:radial-gradient(60% 40% at 10% 5%,rgba(179,18,26,.3),transparent 70%),radial-gradient(50% 35% at 95% 30%,rgba(212,175,55,.4),transparent 70%),#FBF6EC}
+.w{max-width:760px;margin:auto}.g{background:rgba(255,255,255,.5);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.8);border-radius:24px;padding:16px;margin:12px 0;box-shadow:0 10px 30px rgba(92,0,0,.12),inset 0 1px 0 #fff}
+input,select,button{font-family:inherit;font-size:15px}input{width:100%;padding:12px;margin:6px 0;border-radius:14px;border:1px solid rgba(0,0,0,.12)}
+button{padding:11px 18px;border:0;border-radius:999px;background:linear-gradient(135deg,#8B0000,#B3121A);color:#fff;font-weight:700;cursor:pointer}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button{background:rgba(255,255,255,.6);color:#8B0000}.tabs .on{background:#8B0000;color:#fff}
+.o b{font-size:17px}.o small{display:block;opacity:.7;margin:2px 0}select{padding:8px;border-radius:12px;margin-top:8px}a{color:#047857;font-weight:700}
+.n{display:flex;gap:10px;margin:10px 0}.n div{flex:1;text-align:center;padding:10px}.n b{font-size:24px;display:block}
+</style></head><body><div class="w"><h2>لوحة تحكم Sombl Store</h2><div id="app" class="g">جاري التحميل...</div></div>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut}from"https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import{getFirestore,doc,getDoc,collection,query,orderBy,onSnapshot,updateDoc}from"https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+const app=initializeApp({apiKey:"AIzaSyAmHEFy9NP_XQZeKYiJTcZcgTXJ34vq1Ps",authDomain:"sombl-store-d9c2a.firebaseapp.com",projectId:"sombl-store-d9c2a",storageBucket:"sombl-store-d9c2a.firebasestorage.app",messagingSenderId:"505676884747",appId:"1:505676884747:web:50f206528788ae9d14500e"});
+const auth=getAuth(app),db=getFirestore(app),A=document.getElementById("app");
+const ST={new:"جديد",progress:"قيد التنفيذ",done:"مكتمل",canceled:"ملغي"};
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+let filter="all",orders=[];
+function login(msg=""){A.innerHTML=`<h3>دخول المدير</h3><input id="e" type="email" placeholder="البريد" dir="ltr"><input id="p" type="password" placeholder="كلمة المرور" dir="ltr"><button id="go">دخول</button><p style="color:#9F1239">${msg}</p>`;
+document.getElementById("go").onclick=()=>signInWithEmailAndPassword(auth,e.value.trim(),p.value).catch(()=>login("بيانات غير صحيحة"))}
+function draw(){const c=k=>orders.filter(o=>o.status===k).length,list=orders.filter(o=>filter==="all"||o.status===filter);
+A.innerHTML=`<div class="n"><div class="g"><b>${orders.length}</b>الكل</div><div class="g"><b>${c("new")}</b>جديد</div><div class="g"><b>${c("progress")}</b>قيد التنفيذ</div><div class="g"><b>${c("done")}</b>مكتمل</div></div>
+<div class="tabs">${["all",...Object.keys(ST)].map(k=>`<button class="${k===filter?"on":""}" data-f="${k}">${k==="all"?"الكل":ST[k]}</button>`).join("")}<button id="out" style="margin-right:auto">خروج</button></div>
+${list.map(o=>`<div class="g o"><b>${esc(o.service)} — ${esc(o.package)}</b><small>${esc(o.name)} · ${esc(o.phone)} · #${o.id.slice(-6).toUpperCase()}</small><small>${o.createdAt?o.createdAt.toDate().toLocaleString("ar"):""}</small>${o.note?`<small>ملاحظة: ${esc(o.note)}</small>`:""}<a target="_blank" rel="noopener" href="https://wa.me/${String(o.phone).replace(/\D/g,"")}">واتساب العميل</a><br><select data-id="${o.id}">${Object.entries(ST).map(([k,v])=>`<option value="${k}" ${k===o.status?"selected":""}>${v}</option>`).join("")}</select></div>`).join("")||"<p>لا توجد طلبات</p>"}`;
+A.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{filter=b.dataset.f;draw()});
+A.querySelectorAll("select").forEach(s=>s.onchange=()=>updateDoc(doc(db,"orders",s.dataset.id),{status:s.value}));
+document.getElementById("out").onclick=()=>signOut(auth)}
+onAuthStateChanged(auth,async u=>{if(!u)return login();
+let ok=false;try{ok=(await getDoc(doc(db,"admins",u.uid))).exists()}catch(e){}
+if(!ok){A.innerHTML=`<h3>هذا الحساب ليس مديراً</h3><p>لتفعيله: في Firebase افتح Firestore ثم أنشئ مجموعة <b>admins</b> ومستنداً معرّفه (Document ID) هو:</p><input readonly dir="ltr" value="${u.uid}" onclick="this.select()"><p>ثم أضف فيه أي حقل (مثل role = admin) واحفظ، وأعد تحميل الصفحة.</p><button onclick="location.reload()">إعادة التحميل</button>`;return}
+onSnapshot(query(collection(db,"orders"),orderBy("createdAt","desc")),s=>{orders=s.docs.map(d=>({id:d.id,...d.data()}));draw()},e=>{A.textContent="تعذر تحميل الطلبات: "+e.code})});
+</script></body></html>
