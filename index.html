@@ -565,6 +565,7 @@ input,textarea,select{background:var(--gl)!important;border:1px solid var(--gl-b
 </head>
 <body>
 
+
 <!-- ═══════════════════════════ MOBILE APP SHELL ═══════════════════════════ -->
 <div id="appMobile">
 
@@ -629,7 +630,7 @@ input,textarea,select{background:var(--gl)!important;border:1px solid var(--gl-b
         <div class="si">
           <div class="stats-grid2">
             <div class="stat2"><div class="stat2-ic"><i class="fa-solid fa-trophy"></i></div><div><div class="stat2-n">50,000+</div><div class="stat2-l">عميل سعيد</div></div></div>
-            <div class="stat2"><div class="stat2-ic"><i class="fa-solid fa-star"></i></div><div><div class="stat2-n">4.9/5</div><div class="stat2-l">تقييم ممتاز</div></div></div>
+            <div class="stat2"><div class="stat2-ic"><i class="fa-solid fa-star"></i></div><div><div class="stat2-n"><b class="sbAvg">4.9</b>/5</div><div class="stat2-l">تقييم ممتاز</div></div></div>
             <div class="stat2"><div class="stat2-ic"><i class="fa-solid fa-award"></i></div><div><div class="stat2-n">5 سنوات</div><div class="stat2-l">خبرة</div></div></div>
             <div class="stat2"><div class="stat2-ic"><i class="fa-solid fa-circle-check"></i></div><div><div class="stat2-n">99%</div><div class="stat2-l">عمليات ناجحة</div></div></div>
           </div>
@@ -684,7 +685,7 @@ input,textarea,select{background:var(--gl)!important;border:1px solid var(--gl-b
       <!-- Testimonials -->
       <section class="sec fi">
         <div class="si">
-          <div class="sh"><div class="st"><span class="stbar"></span>ماذا يقول عملاؤنا؟</div><span style="font-size:11px;color:var(--ink3);display:flex;align-items:center;gap:4px"><i class="fa-solid fa-star" style="color:var(--gold)"></i> 4.9/5</span></div>
+          <div class="sh"><div class="st"><span class="stbar"></span>ماذا يقول عملاؤنا؟</div><span style="font-size:11px;color:var(--ink3);display:flex;align-items:center;gap:4px"><i class="fa-solid fa-star" style="color:var(--gold)"></i> <b class="sbAvg">4.9</b>/5</span></div>
         </div>
         <div class="testi-row">
           <div class="tc"><i class="fa-solid fa-quote-right tc-quote"></i><div class="tc-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p class="tc-txt">خدمة ممتازة وسريعة جداً، أنصح الجميع بالتعامل معهم</p><div class="tc-auth"><div class="tc-av" style="background:linear-gradient(135deg,var(--maroon-l),var(--maroon-deep))">أ</div><div><div class="tc-name">أحمد محمد</div><div class="tc-city"><i class="fa-solid fa-location-dot"></i> الخرطوم</div></div></div></div>
@@ -786,7 +787,7 @@ input,textarea,select{background:var(--gl)!important;border:1px solid var(--gl-b
         <div class="si">
           
           <div class="menu-list">
-            <div class="menu-item" onclick="sbOrders()"><div class="mi-ico" style="background:var(--glow);color:var(--maroon)"><i class="fa-solid fa-box"></i></div><div class="mi-txt"><div class="mi-title">طلباتي</div><div class="mi-sub">تتبع حالة طلباتك</div></div><i class="fa-solid fa-chevron-left mi-arr"></i></div>
+            <div class="menu-item" onclick="showToast('طلباتي — قريباً','fa-box')"><div class="mi-ico" style="background:var(--glow);color:var(--maroon)"><i class="fa-solid fa-box"></i></div><div class="mi-txt"><div class="mi-title">طلباتي</div><div class="mi-sub">تتبع حالة طلباتك</div></div><i class="fa-solid fa-chevron-left mi-arr"></i></div>
             <div class="menu-item" onclick="showToast('المفضلة — قريباً','fa-heart')"><div class="mi-ico" style="background:var(--glow-gold);color:var(--gold-d)"><i class="fa-solid fa-heart"></i></div><div class="mi-txt"><div class="mi-title">المفضلة</div><div class="mi-sub">الخدمات المحفوظة</div></div><i class="fa-solid fa-chevron-left mi-arr"></i></div>
             <div class="menu-item" onclick="go('cart')"><div class="mi-ico" style="background:var(--glow);color:var(--maroon)"><i class="fa-solid fa-cart-shopping"></i></div><div class="mi-txt"><div class="mi-title">السلة</div><div class="mi-sub">المنتجات المختارة</div></div><i class="fa-solid fa-chevron-left mi-arr"></i></div>
             <div class="menu-item" onclick="go('support')"><div class="mi-ico" style="background:var(--glow-gold);color:var(--gold-d)"><i class="fa-solid fa-headset"></i></div><div class="mi-txt"><div class="mi-title">الدعم الفني</div><div class="mi-sub">تواصل مع فريقنا</div></div><i class="fa-solid fa-chevron-left mi-arr"></i></div>
@@ -823,7 +824,7 @@ input,textarea,select{background:var(--gl)!important;border:1px solid var(--gl-b
     <button class="bn" id="bn-support" onclick="go('support')"><i class="fa-solid fa-headset"></i>الدعم</button>
     <button class="bn-home" id="bn-home" onclick="go('home')"><div class="bn-home-ic"><i class="fa-solid fa-house"></i></div><span class="bn-home-lbl">الرئيسية</span></button>
     <button class="bn" id="bn-services" onclick="go('services')"><i class="fa-solid fa-grip"></i>الخدمات</button>
-    <button class="bn" id="bn-offers" onclick="go('offers')"><i class="fa-solid fa-tags"></i>العروض</button>
+    <button class="bn" id="bn-wallet" onclick="go('wallet')"><i class="fa-solid fa-wallet"></i>المحفظة</button>
   </nav>
 
 </div><!-- end appMobile -->
@@ -870,7 +871,7 @@ input,textarea,select{background:var(--gl)!important;border:1px solid var(--gl-b
   <!-- Stats -->
   <div class="dt-stats">
     <div class="dt-stat"><div class="dt-stat-ic"><i class="fa-solid fa-trophy"></i></div><div><div class="dt-stat-n">50,000+</div><div class="dt-stat-l">عميل سعيد</div></div></div>
-    <div class="dt-stat"><div class="dt-stat-ic"><i class="fa-solid fa-star"></i></div><div><div class="dt-stat-n">4.9/5</div><div class="dt-stat-l">تقييم ممتاز</div></div></div>
+    <div class="dt-stat"><div class="dt-stat-ic"><i class="fa-solid fa-star"></i></div><div><div class="dt-stat-n"><b class="sbAvg">4.9</b>/5</div><div class="dt-stat-l">تقييم ممتاز</div></div></div>
     <div class="dt-stat"><div class="dt-stat-ic"><i class="fa-solid fa-award"></i></div><div><div class="dt-stat-n">5 سنوات</div><div class="dt-stat-l">خبرة</div></div></div>
     <div class="dt-stat"><div class="dt-stat-ic"><i class="fa-solid fa-circle-check"></i></div><div><div class="dt-stat-n">99%</div><div class="dt-stat-l">عمليات ناجحة</div></div></div>
   </div>
@@ -1286,64 +1287,108 @@ document.querySelectorAll('input[placeholder="ابحث عن خدمة..."]').forE
 // ══════════════════════════ INIT ══════════════════════════
 go('home');
 </script>
+
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-import{getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,updateProfile,GoogleAuthProvider,signInWithPopup}from"https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-import{getFirestore,collection,addDoc,query,where,orderBy,onSnapshot,serverTimestamp,doc,setDoc,getDoc,increment}from"https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+import{getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,updateProfile,sendPasswordResetEmail,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult}from"https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import{getFirestore,doc,setDoc,getDoc,onSnapshot,collection,query,where,orderBy,limit,addDoc,serverTimestamp,increment}from"https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 const app=initializeApp({apiKey:"AIzaSyAmHEFy9NP_XQZeKYiJTcZcgTXJ34vq1Ps",authDomain:"sombl-store-d9c2a.firebaseapp.com",projectId:"sombl-store-d9c2a",storageBucket:"sombl-store-d9c2a.firebasestorage.app",messagingSenderId:"505676884747",appId:"1:505676884747:web:50f206528788ae9d14500e"});
-const auth=getAuth(app),db=getFirestore(app);
+const auth=getAuth(app),db=getFirestore(app),$=s=>document.querySelector(s),esc=t=>String(t??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),toast=(m,i)=>window.showToast&&showToast(m,i||"fa-circle-info");
 const ST={new:["جديد","#B45309"],progress:["قيد التنفيذ","#0284C7"],done:["مكتمل","#047857"],canceled:["ملغي","#9F1239"]};
-const ERR={"auth/invalid-credential":"البريد أو كلمة المرور غير صحيحة","auth/email-already-in-use":"هذا البريد مسجل مسبقاً","auth/weak-password":"كلمة المرور ضعيفة (6 أحرف على الأقل)","auth/invalid-email":"البريد غير صحيح","auth/network-request-failed":"تأكد من اتصال الإنترنت"};
+const ERR={"auth/invalid-credential":"البريد أو كلمة المرور غير صحيحة","auth/email-already-in-use":"هذا البريد مسجل مسبقاً","auth/weak-password":"كلمة المرور ضعيفة (6 أحرف على الأقل)","auth/invalid-email":"البريد غير صحيح","auth/network-request-failed":"تأكد من اتصال الإنترنت","auth/too-many-requests":"محاولات كثيرة، حاول لاحقاً","auth/unauthorized-domain":"الدومين غير مسموح في Firebase"};
+let user=null,ready=false,mode="login",busy=false,unsub=null,unsubU=null,mine=[],prof={};
 try{if(!sessionStorage.sbV){sessionStorage.sbV=1;const d=new Date().toISOString().slice(0,10),f=localStorage.sbDay!==d;localStorage.sbDay=d;setDoc(doc(db,"visits",d),{day:d,views:increment(1),unique:increment(f?1:0)},{merge:true}).catch(()=>{})}}catch(e){}
-const $=s=>document.querySelector(s),esc=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-const toast=(m,i)=>window.showToast&&showToast(m,i);
-let user=null,mode="login",unsub=null;
-document.body.insertAdjacentHTML("beforeend",`<style>
-#sbM{position:fixed;inset:0;z-index:9999;display:none;align-items:flex-end;justify-content:center;background:rgba(20,0,0,.45);backdrop-filter:blur(6px)}
-#sbM.on{display:flex}@media(min-width:700px){#sbM{align-items:center}}
-#sbB{width:100%;max-width:430px;max-height:88vh;overflow:auto;padding:22px;border-radius:28px 28px 0 0;background:linear-gradient(145deg,var(--gl-s),var(--gl));backdrop-filter:blur(28px) saturate(1.8);-webkit-backdrop-filter:blur(28px) saturate(1.8);border:1px solid var(--gl-b);box-shadow:var(--gl-sh),var(--gl-in);direction:rtl;font-family:inherit}
-@media(min-width:700px){#sbB{border-radius:28px}}
-#sbB h3{font-size:20px;margin-bottom:12px}#sbB input{width:100%;padding:12px 14px;margin:6px 0;font-family:inherit;font-size:15px}
-.sbBtn{width:100%;margin-top:10px;padding:13px;border:0;border-radius:999px;background:linear-gradient(135deg,var(--maroon),#B3121A);color:#fff;font:700 15px inherit;font-family:inherit;cursor:pointer}
-.sbLn{background:none;border:0;color:var(--maroon);font-family:inherit;cursor:pointer;margin-top:10px;width:100%}
-.sbO{padding:12px;margin:8px 0;border-radius:18px;background:var(--gl);border:1px solid var(--gl-b)}.sbO b{display:block}.sbO small{opacity:.7}
-.sbG{width:100%;padding:12px;border-radius:999px;border:1px solid var(--gl-b);background:#fff;color:#333;font:700 15px inherit;font-family:inherit;cursor:pointer;display:flex;gap:10px;align-items:center;justify-content:center;margin:4px 0}
-.sbOr{text-align:center;opacity:.6;font-size:13px;margin:8px 0}
-.sbH{display:flex;gap:12px;align-items:center;margin-bottom:14px}.sbH small{display:block;opacity:.7}
-.sbAv{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--maroon),#B3121A);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:800;overflow:hidden;box-shadow:var(--gl-in)}.sbAv img{width:100%;height:100%;object-fit:cover}
-.sbSt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.sbSt div{text-align:center;padding:10px 4px;border-radius:18px;background:var(--gl);border:1px solid var(--gl-b);font-size:12px}.sbSt b{display:block;font-size:22px;color:var(--maroon)}
-.sbTb{display:flex;gap:6px;padding:4px;border-radius:999px;background:var(--gl);border:1px solid var(--gl-b);margin-bottom:8px}.sbTb button{flex:1;padding:9px;border:0;border-radius:999px;background:none;font:700 14px inherit;font-family:inherit;cursor:pointer;color:inherit}.sbTb .on{background:var(--maroon);color:#fff}
-.sbS{float:left;padding:3px 10px;border-radius:999px;color:#fff;font-size:12px}
-</style><div id="sbM"><div id="sbB"></div></div>`);
-const M=$("#sbM"),B=$("#sbB");
-M.addEventListener("click",e=>{if(e.target===M)M.classList.remove("on")});
+// ---- صفحة تسجيل الدخول (داخل نظام الصفحات القديم)
+const css=document.createElement("style");css.textContent=`.sbA{background:linear-gradient(145deg,var(--gl-s),var(--gl));backdrop-filter:blur(20px) saturate(1.7);-webkit-backdrop-filter:blur(20px) saturate(1.7);border:1px solid var(--gl-b);border-radius:28px;padding:22px 18px;box-shadow:var(--gl-sh),var(--gl-in);margin-top:14px;text-align:center}
+.sbA .ic{width:64px;height:64px;border-radius:20px;margin:0 auto 10px;display:grid;place-items:center;background:var(--glow);color:var(--maroon);font-size:26px}
+.sbA h2{font-size:20px;margin-bottom:4px}.sbA p{color:var(--ink2);font-size:13px;margin-bottom:14px}
+.sbTabs{display:flex;gap:6px;background:var(--gl);padding:4px;border-radius:999px;margin-bottom:12px}.sbTabs button{flex:1;padding:10px;border:0;border-radius:999px;background:none;font:700 14px inherit;font-family:inherit;color:var(--ink2);cursor:pointer}.sbTabs .on{background:var(--maroon);color:#fff}
+.sbA input,#sbM input,#sbM textarea{width:100%;padding:13px 14px;margin:5px 0;border:1px solid var(--gl-b);border-radius:16px;background:var(--gl);color:var(--ink);font-family:inherit;font-size:15px}
+.sbB{width:100%;margin-top:10px;padding:13px;border:0;border-radius:999px;background:linear-gradient(135deg,var(--maroon),var(--maroon-deep));color:#fff;font:800 15px inherit;font-family:inherit;cursor:pointer;box-shadow:var(--gl-sh)}
+.sbG{width:100%;padding:12px;border-radius:14px;border:1px solid var(--border);background:#fff;color:#333;font:700 14px inherit;font-family:inherit;cursor:pointer;display:flex;gap:10px;align-items:center;justify-content:center;margin:10px 0 4px}
+.sbE{color:var(--maroon-deep);font-size:13px;min-height:18px;margin-top:6px}.sbL{background:none;border:0;color:var(--maroon);font-family:inherit;cursor:pointer;font-size:13px;margin-top:8px}
+.sbOr{color:var(--ink3);font-size:12px;margin:6px 0}
+.sbOrd{background:linear-gradient(145deg,var(--gl-s),var(--gl));border:1px solid var(--gl-b);box-shadow:var(--gl-in);border-radius:20px;padding:12px 14px;margin:8px 0}.sbOrd b{display:block;font-size:14px}.sbOrd small{color:var(--ink3)}.sbS{float:left;padding:3px 10px;border-radius:999px;color:#fff;font-size:11px;font-weight:700}
+.sbT{font-weight:800;font-size:15px;margin:14px 2px 4px}
+.sbW{background:linear-gradient(135deg,var(--maroon-deep),var(--maroon) 60%,var(--maroon-l));color:#fff;border-radius:26px;padding:20px;margin:12px 0;box-shadow:var(--gl-sh),inset 0 1px 0 rgba(255,255,255,.4)}.sbW1{opacity:.9;font-size:13px}.sbW2{font-size:38px;font-weight:900;margin:8px 0 14px}.sbW2 span{font-size:20px;opacity:.8;margin-left:4px}.sbW3{display:flex;gap:8px}.sbW3 button{flex:1;padding:11px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.18);backdrop-filter:blur(10px);color:#fff;border-radius:999px;font:700 13px inherit;font-family:inherit;cursor:pointer}
+#sbM{position:fixed;inset:0;z-index:9999;display:none;align-items:flex-end;justify-content:center;background:rgba(20,0,0,.45);backdrop-filter:blur(6px)}#sbM.on{display:flex}@media(min-width:700px){#sbM{align-items:center}}
+#sbB{width:100%;max-width:440px;max-height:90vh;overflow:auto;padding:22px;border-radius:28px 28px 0 0;background:linear-gradient(145deg,var(--gl-s),var(--gl));backdrop-filter:blur(28px) saturate(1.8);-webkit-backdrop-filter:blur(28px) saturate(1.8);border:1px solid var(--gl-b);box-shadow:var(--gl-sh),var(--gl-in);direction:rtl;font-family:inherit;color:var(--ink)}@media(min-width:700px){#sbB{border-radius:28px}}
+.sbStar{display:flex;gap:6px;justify-content:center;margin:10px 0}.sbStar button{background:none;border:0;font-size:30px;color:var(--ink3);cursor:pointer;transition:transform .15s}.sbStar button.on{color:var(--gold)}.sbStar button:active{transform:scale(1.2)}
+.sbRv .tc-txt{white-space:pre-wrap}.sbRvB{display:flex;margin:12px 16px;gap:8px;align-items:center;justify-content:center}.sbRvB button{padding:11px 22px;border:0;border-radius:999px;background:linear-gradient(135deg,var(--maroon),var(--maroon-l));color:#fff;font:800 14px inherit;font-family:inherit;cursor:pointer;box-shadow:var(--gl-in)}
+#sbB:has(.sbA){background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;padding:0!important}
+.sbEmpty{text-align:center;color:var(--ink3);padding:22px;font-size:13px;min-width:260px}`;document.head.appendChild(css);
+const G='<svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.200.8-4.700l-7.900-6.100C.9 16.400 0 20.100 0 24s.9 7.600 2.600 10.800l7.900-6.100z"/><path fill="#34A853" d="M24 48c6.300 0 11.600-2.100 15.500-5.700l-7.500-5.800c-2.100 1.400-4.800 2.300-8 2.300-6.300 0-11.600-4.100-13.500-9.800l-7.900 6.100C6.500 42.600 14.600 48 24 48z"/></svg>';
+const pg=document.createElement("div");pg.className="page";pg.id="pg-auth";$("#pg-account").parentNode.appendChild(pg);
+function drawAuth(){const r=mode==="reg";pg.innerHTML=`<section class="sec"><div class="si"><div class="sbA"><div class="ic"><i class="fa-solid fa-user-lock"></i></div><h2>سجّل دخولك</h2><p>للوصول إلى حسابك وطلباتك</p>
+<div class="sbTabs"><button class="${r?"":"on"}" data-m="login">دخول</button><button class="${r?"on":""}" data-m="reg">حساب جديد</button></div>
+<button class="sbG" id="sbGg">${G} المتابعة عبر Google</button><div class="sbOr">أو بالبريد</div>
+${r?'<input id="sbN" placeholder="الاسم الكامل" autocomplete="name"><input id="sbP" type="tel" placeholder="رقم الواتساب" autocomplete="tel">':""}
+<input id="sbE" type="email" placeholder="البريد الإلكتروني" dir="ltr" autocomplete="email"><input id="sbW" type="password" placeholder="كلمة المرور (6 أحرف+)" dir="ltr" autocomplete="${r?"new":"current"}-password">
+<div class="sbE" id="sbErr"></div><button class="sbB" id="sbGo">${r?"إنشاء الحساب":"تسجيل الدخول"}</button>${r?"":'<button class="sbL" id="sbFg">نسيت كلمة المرور؟</button>'}</div></div></section>`;
+pg.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{mode=b.dataset.m;drawAuth()});
+$("#sbGg").onclick=google;$("#sbGo").onclick=submit;const f=$("#sbFg");f&&(f.onclick=forgot)}
+const err=m=>document.querySelectorAll("[id=sbErr]").forEach(e=>e.textContent=m);
+async function save(u,x={}){try{const r=doc(db,"users",u.uid),s=await getDoc(r),d={email:u.email||"",provider:u.providerData[0]?.providerId==="google.com"?"google":"email",lastLogin:serverTimestamp(),...x};if(u.displayName&&!x.name)d.name=u.displayName;if(u.photoURL)d.photo=u.photoURL;if(!s.exists())d.createdAt=serverTimestamp();await setDoc(r,d,{merge:true})}catch(e){console.error(e)}}
+async function submit(){const e=$("#sbE").value.trim(),w=$("#sbW").value,r=mode==="reg";if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e))return err("أدخل بريداً صحيحاً");if(w.length<6)return err("كلمة المرور 6 أحرف على الأقل");
+try{busy=true;err("");if(r){const n=$("#sbN").value.trim(),p=$("#sbP").value.trim();if(n.length<3||p.length<7){busy=false;return err("أكمل الاسم ورقم الواتساب")}const c=await createUserWithEmailAndPassword(auth,e,w);await updateProfile(c.user,{displayName:n});await save(c.user,{name:n,phone:p});localStorage.setItem("sb-phone",p)}else{const c=await signInWithEmailAndPassword(auth,e,w);await save(c.user)}busy=false;afterLogin()}catch(x){busy=false;err(ERR[x.code]||"حدث خطأ ("+x.code+")")}}
+async function forgot(){const e=$("#sbE").value.trim();if(!e)return err("اكتب بريدك أولاً");try{await sendPasswordResetEmail(auth,e);toast("أرسلنا رابط إعادة التعيين لبريدك","fa-envelope")}catch(x){err(ERR[x.code]||"تعذر الإرسال")}}
+const gp=new GoogleAuthProvider();gp.setCustomParameters({prompt:"select_account"});auth.languageCode="ar";
+getRedirectResult(auth).then(r=>{if(r)save(r.user)}).catch(x=>console.error(x));
+async function google(){const t0=Date.now();try{busy=true;const c=await signInWithPopup(auth,gp);await save(c.user);busy=false;afterLogin()}catch(x){busy=false;const fb=["auth/popup-blocked","auth/cancelled-popup-request","auth/operation-not-supported-in-this-environment"].includes(x.code)||(x.code==="auth/popup-closed-by-user"&&Date.now()-t0<4000);if(fb){try{await signInWithRedirect(auth,gp);return}catch(y){x=y}}err(ERR[x.code]||"تعذر الدخول عبر Google ("+(x.code||"error")+")")}}
+function afterLogin(){if(curPg==="auth")go("account")}
+// ---- حسابي والمحفظة: بلا دخول تظهر صفحة الدخول فقط
+const isDesk=()=>{const d=document.getElementById("appDesktop");return !!d&&d.offsetParent!==null};
+const g0=window.go;window.go=function(p){if((p==="account"||p==="wallet")&&!user){drawAuth();g0("auth");document.getElementById(p==="wallet"?"bn-wallet":"bn-account")?.classList.add("on");return}return g0(p)};
+const pw=document.createElement("div");pw.className="page";pw.id="pg-wallet";$("#pg-account").parentNode.appendChild(pw);
+const bal=()=>Number(prof.balance||0).toFixed(2);
+const walletCard=()=>`<div class="sbW"><div class="sbW1"><i class="fa-solid fa-wallet"></i> رصيد المحفظة</div><div class="sbW2"><span>$</span>${bal()}</div><div class="sbW3"><button onclick="showToast('شحن الرصيد قريباً','fa-clock')">+ شحن الرصيد</button><button onclick="showToast('السحب قريباً','fa-clock')">سحب</button></div></div>`;
+function drawWallet(){pw.innerHTML=`<section class="sec"><div class="si"><div class="sbT" style="margin-top:16px">محفظتي</div>${walletCard()}<div class="sbT">آخر العمليات</div><p style="color:var(--ink3);font-size:13px;padding:10px 2px">لا توجد عمليات بعد. سيظهر هنا شحن الرصيد وعمليات الشراء.</p></div></section>`}
+
+// ---- تفاصيل الحساب بعد الدخول
+function fillAccount(){const u=user;if(!u)return;const n=$(".acc-name");n&&(n.textContent=u.displayName||"أهلاً بك");const av=$(".acc-av");av&&(av.innerHTML=u.photoURL?`<img src="${esc(u.photoURL)}" referrerpolicy="no-referrer" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`:'<i class="fa-solid fa-user"></i>');
+const s=$(".acc-since");s&&(s.textContent=u.email||"");
+const nums=document.querySelectorAll(".acc-stat-n"),lbl=document.querySelectorAll(".acc-stat-l");if(nums.length>2){nums[0].textContent=mine.length;lbl[1].textContent="طلبات نشطة";nums[1].textContent=mine.filter(o=>o.status==="new"||o.status==="progress").length;nums[2].textContent=Number(prof.balance||0)+"$"}
+let wb=$("#sbWal");if(!wb){wb=document.createElement("div");wb.id="sbWal";$(".menu-list").before(wb)}wb.innerHTML=walletCard();drawWallet();
+let box=$("#sbOrders");if(!box){box=document.createElement("div");box.id="sbOrders";$(".menu-list").before(box)}
+box.innerHTML='<div class="sbT">طلباتي</div>'+(mine.length?mine.map(o=>{const t=ST[o.status]||ST.new;return`<div class="sbOrd"><span class="sbS" style="background:${t[1]}">${t[0]}</span><b>${esc(o.service)}</b><small>${esc(o.package||"")} · #${o.id.slice(-6).toUpperCase()} · ${o.createdAt?o.createdAt.toDate().toLocaleDateString("ar"):"الآن"}</small></div>`}).join(""):'<p style="color:var(--ink3);font-size:13px;padding:10px 2px">لا توجد طلبات بعد، اختر خدمة وابدأ طلبك الأول.</p>');
+document.querySelectorAll(".menu-item").forEach(m=>{if(m.textContent.includes("طلباتي"))m.onclick=()=>box.scrollIntoView({behavior:"smooth"})});
+if(!$("#sbOut")){const l=document.createElement("div");l.id="sbOut";l.className="menu-item";l.innerHTML='<div class="mi-ico" style="background:linear-gradient(135deg,#FFE5E5,#FFD0D0);color:#E63946"><i class="fa-solid fa-right-from-bracket"></i></div><div class="mi-txt"><div class="mi-title">تسجيل الخروج</div></div>';l.onclick=()=>signOut(auth);$(".menu-list").appendChild(l)}}
+onAuthStateChanged(auth,u=>{user=u;ready=true;if(u&&document.getElementById("sbB")?.querySelector("#sbGo"))document.getElementById("sbM").classList.remove("on");unsub&&unsub();unsubU&&unsubU();mine=[];prof={};
+if(u){save(u);unsub=onSnapshot(query(collection(db,"orders"),where("uid","==",u.uid)),s=>{mine=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||9e9)-(a.createdAt?.seconds||9e9));fillAccount()},e=>console.error(e));
+unsubU=onSnapshot(doc(db,"users",u.uid),d=>{prof=d.data()||{};fillAccount()},()=>{});if(curPg==="auth")go("account");fillAccount()}
+else{const n=$(".acc-name");n&&(n.textContent="مرحباً بك!");if(curPg==="account")go("account")}});
+
+// ---- نافذة (للكمبيوتر وللتقييم)
+document.body.insertAdjacentHTML("beforeend",'<div id="sbM"><div id="sbB"></div></div>');
+const M=$("#sbM"),B=$("#sbB");M.addEventListener("click",e=>{if(e.target===M)M.classList.remove("on")});
 const open=h=>{B.innerHTML=h;M.classList.add("on")};
-function authForm(){const r=mode==="reg";open(`<h3>${r?"إنشاء حساب":"تسجيل الدخول"}</h3>${r?'<input id="sbN" placeholder="الاسم الكامل"><input id="sbP" type="tel" placeholder="رقم الواتساب">':""}<input id="sbE" type="email" placeholder="البريد الإلكتروني" dir="ltr"><input id="sbW" type="password" placeholder="كلمة المرور" dir="ltr"><button class="sbG" id="sbGg"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.200.8-4.700l-7.900-6.100C.9 16.400 0 20.100 0 24s.9 7.600 2.600 10.800l7.900-6.100z"/><path fill="#34A853" d="M24 48c6.300 0 11.600-2.100 15.500-5.700l-7.500-5.800c-2.100 1.400-4.800 2.300-8 2.300-6.300 0-11.600-4.100-13.500-9.800l-7.900 6.100C6.500 42.600 14.600 48 24 48z"/></svg> المتابعة عبر Google</button><div class="sbOr">أو بالبريد</div><button class="sbBtn" id="sbGo">${r?"إنشاء الحساب":"دخول"}</button><button class="sbLn" id="sbSw">${r?"لدي حساب، تسجيل الدخول":"ليس لدي حساب، إنشاء حساب جديد"}</button>`);
-$("#sbGg").onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider());M.classList.remove("on");toast("تم تسجيل الدخول","fa-circle-check")}catch(x){toast(x.code==="auth/popup-closed-by-user"?"أُغلقت النافذة":"تعذر الدخول عبر Google","fa-circle-exclamation")}};
-$("#sbSw").onclick=()=>{mode=r?"login":"reg";authForm()};
-$("#sbGo").onclick=async()=>{const e=$("#sbE").value.trim(),w=$("#sbW").value;try{if(r){const n=$("#sbN").value.trim(),p=$("#sbP").value.trim();if(!n||!p)return toast("أكمل الاسم والواتساب","fa-circle-exclamation");const c=await createUserWithEmailAndPassword(auth,e,w);await updateProfile(c.user,{displayName:n});await setDoc(doc(db,"users",c.user.uid),{name:n,phone:p,email:e});localStorage.setItem("sb-phone",p)}else await signInWithEmailAndPassword(auth,e,w);M.classList.remove("on");toast("تم بنجاح","fa-circle-check")}catch(x){toast(ERR[x.code]||"حدث خطأ، حاول مرة أخرى","fa-circle-exclamation")}}}
-let tab="o",prof={},mine=[];
-function ordersView(){if(!user)return authForm();const ini=(user.displayName||user.email||"?")[0].toUpperCase(),act=mine.filter(o=>o.status==="new"||o.status==="progress").length,dn=mine.filter(o=>o.status==="done").length;
-open(`<div class="sbH"><div class="sbAv">${user.photoURL?`<img src="${esc(user.photoURL)}" referrerpolicy="no-referrer">`:ini}</div><div><b>${esc(user.displayName||"عميلنا العزيز")}</b><small>${esc(user.email||"")}</small></div></div>
-<div class="sbSt"><div><b>${mine.length}</b>كل الطلبات</div><div><b>${act}</b>نشطة</div><div><b>${dn}</b>مكتملة</div></div>
-<div class="sbTb"><button class="${tab==="o"?"on":""}" data-t="o">طلباتي</button><button class="${tab==="p"?"on":""}" data-t="p">بياناتي</button></div><div id="sbC"></div>`);
-B.querySelectorAll("[data-t]").forEach(x=>x.onclick=()=>{tab=x.dataset.t;ordersView()});
-const C=$("#sbC");
-if(tab==="o")C.innerHTML=mine.length?mine.map(o=>{const t=ST[o.status]||ST.new;return`<div class="sbO"><span class="sbS" style="background:${t[1]}">${t[0]}</span><b>${esc(o.service)}</b>${esc(o.package)} ${o.price&&o.price!=="حسب الطلب"?"· "+esc(o.price):""}<br><small>#${o.id.slice(-6).toUpperCase()} · ${o.createdAt?o.createdAt.toDate().toLocaleDateString("ar"):"الآن"}</small></div>`}).join(""):'<p style="text-align:center;opacity:.7;padding:20px">لا توجد طلبات بعد. اختر خدمة وابدأ طلبك الأول.</p>';
-else{C.innerHTML=`<div class="sbO"><small>البريد</small><b dir="ltr" style="text-align:right">${esc(user.email||"-")}</b></div><div class="sbO"><small>رقم الواتساب</small><input id="sbPh" type="tel" value="${esc(prof.phone||"")}" placeholder="أدخل رقمك"></div><div class="sbO"><small>طريقة الدخول</small><b>${user.providerData[0]?.providerId==="google.com"?"Google":"البريد الإلكتروني"}</b></div><button class="sbBtn" id="sbSv">حفظ الرقم</button><button class="sbLn" id="sbOut">تسجيل الخروج</button>`;
-$("#sbSv").onclick=async()=>{try{await setDoc(doc(db,"users",user.uid),{phone:$("#sbPh").value.trim()},{merge:true});prof.phone=$("#sbPh").value.trim();localStorage.setItem("sb-phone",prof.phone);toast("تم الحفظ","fa-circle-check")}catch(e){toast("تعذر الحفظ","fa-circle-exclamation")}};
-$("#sbOut").onclick=()=>{signOut(auth);M.classList.remove("on")}}}
-function watch(){unsub&&unsub();unsub=onSnapshot(query(collection(db,"orders"),where("uid","==",user.uid)),s=>{mine=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||9e9)-(a.createdAt?.seconds||9e9));if(M.classList.contains("on")&&B.querySelector(".sbH"))ordersView()},e=>console.error(e))}
-window.sbAccount=()=>user?ordersView():authForm();
-window.sbOrders=ordersView;
-onAuthStateChanged(auth,async u=>{user=u;const n=$(".acc-name");n&&(n.textContent=u?(u.displayName||"أهلاً بك"):"مرحباً بك!");const a=$(".acc-hdr");if(a){a.style.cursor="pointer";a.onclick=window.sbAccount}
-if(!u){mine=[];prof={};unsub&&unsub();return}
-watch();try{const r=doc(db,"users",u.uid),x=await getDoc(r);prof=x.exists()?x.data():{};const d={email:u.email||"",provider:u.providerData[0]?.providerId==="google.com"?"google":"email",lastLogin:serverTimestamp()};if(u.displayName)d.name=u.displayName;if(u.photoURL)d.photo=u.photoURL;if(!x.exists())d.createdAt=serverTimestamp();await setDoc(r,d,{merge:true});prof={...prof,...d};const p=prof.phone||localStorage.getItem("sb-phone");if(p)["ordPhone","dtOrdPhone"].forEach(i=>{const e=document.getElementById(i);e&&!e.value&&(e.value=p)})}catch(e){console.error(e)}});
-async function save(svcId,pkg,name,phone,note){const s=SVCS[svcId];await addDoc(collection(db,"orders"),{uid:user.uid,service:s.title,package:pkg.name,price:pkg.price,name,phone,note,status:"new",createdAt:serverTimestamp()});toast("تم تسجيل طلبك","fa-circle-check")}
-function wrap(fn,ids,svc,pkg){const orig=window[fn];window[fn]=async function(){const g=i=>document.getElementById(i).value.trim(),n=g(ids[0]),p=g(ids[1]),t=g(ids[2]);if(!n||!p||!pkg()){return orig()}if(!user){toast("سجل دخولك أولاً لإتمام الطلب","fa-user");authForm();return}try{await save(svc(),pkg(),n,p,t)}catch(e){console.error(e);toast("تعذر حفظ الطلب، سنكمل عبر واتساب","fa-triangle-exclamation")}orig()}}
-wrap("sendWA",["ordName","ordPhone","ordNote"],()=>curSvcId,()=>selPkg);
-wrap("sendWADesktop",["dtOrdName","dtOrdPhone","dtOrdNote"],()=>dtCurSvcId,()=>dtSelPkg);
-document.querySelectorAll(".dt-nav a").forEach(a=>{if(a.textContent.trim()==="حسابي")a.addEventListener("click",()=>window.sbAccount())});
+const _drawAuth=drawAuth;
+function showAuth(){if(isDesk()){mode="login";const t=pg;_drawAuth();const h=pg.innerHTML;open(h.replace(/id="(sb\w+)"/g,'id="$1"'));B.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{mode=b.dataset.m;showAuth()});const gg=B.querySelector("#sbGg"),go_=B.querySelector("#sbGo"),fg=B.querySelector("#sbFg");gg&&(gg.onclick=google);go_&&(go_.onclick=submitM);fg&&(fg.onclick=forgot)}else{drawAuth();go("auth")}}
+const submitM=()=>{pg.innerHTML=B.innerHTML;/* بيانات النافذة */const vals={};B.querySelectorAll("input").forEach(i=>vals[i.id]=i.value);drawAuth();for(const k in vals){const e=document.getElementById(k);e&&(e.value=vals[k])}submit().then(()=>{if(user)M.classList.remove("on")})};
+function accountModal(){const u=user,ini=(u.displayName||u.email||"?")[0].toUpperCase();open(`<div style="display:flex;gap:12px;align-items:center;margin-bottom:12px"><div style="width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--maroon),var(--maroon-l));color:#fff;display:grid;place-items:center;font-size:22px;font-weight:800;overflow:hidden">${u.photoURL?`<img src="${esc(u.photoURL)}" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover">`:ini}</div><div><b>${esc(u.displayName||"أهلاً بك")}</b><div style="font-size:12px;color:var(--ink3)">${esc(u.email||"")}</div></div></div>${walletCard()}<div class="sbT">طلباتي</div>${mine.length?mine.map(o=>{const t=ST[o.status]||ST.new;return`<div class="sbOrd"><span class="sbS" style="background:${t[1]}">${t[0]}</span><b>${esc(o.service)}</b><small>${esc(o.package||"")} · #${o.id.slice(-6).toUpperCase()}</small></div>`}).join(""):'<p style="color:var(--ink3);font-size:13px">لا توجد طلبات بعد.</p>'}<button class="sbL" id="sbOut2" style="width:100%">تسجيل الخروج</button>`);$("#sbOut2").onclick=()=>{signOut(auth);M.classList.remove("on")}}
+window.sbAccount=()=>user?accountModal():showAuth();window.sbOrders=()=>$("#sbOrders")?.scrollIntoView({behavior:"smooth"});
+document.querySelectorAll(".dt-nav a").forEach(a=>{if(a.textContent.trim()==="حسابي")a.addEventListener("click",window.sbAccount)});
+// ---- التقييمات العامة
+let revs=[],myRev=null;
+onSnapshot(query(collection(db,"reviews"),orderBy("createdAt","desc"),limit(30)),s=>{revs=s.docs.map(d=>({id:d.id,...d.data()}));myRev=user?revs.find(r=>r.id===user.uid)||null:null;drawRevs()},e=>console.error(e));
+const stars=n=>'<i class="fa-solid fa-star"></i>'.repeat(n)+'<i class="fa-regular fa-star"></i>'.repeat(5-n);
+function revCard(r){const ini=esc((r.name||"؟")[0]);return`<div class="tc sbRv"><i class="fa-solid fa-quote-right tc-quote"></i><div class="tc-stars">${stars(r.rating|0)}</div><p class="tc-txt">${esc(r.text)}</p><div class="tc-auth"><div class="tc-av" style="background:linear-gradient(135deg,var(--maroon-l),var(--maroon-deep));overflow:hidden">${r.photo?`<img src="${esc(r.photo)}" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover">`:ini}</div><div><div class="tc-name">${esc(r.name||"عميل")}</div><div class="tc-city">${r.createdAt?r.createdAt.toDate().toLocaleDateString("ar",{dateStyle:"medium"}):"الآن"}</div></div></div></div>`}
+function drawRevs(){const html=revs.length?revs.map(revCard).join(""):'<div class="sbEmpty">لا توجد تقييمات بعد، كن أول من يقيّم تجربته معنا ✨</div>';
+document.querySelectorAll(".testi-row,.dt-testi-grid").forEach(c=>{c.innerHTML=html;if(c.classList.contains("dt-testi-grid"))c.style.display="grid"});
+document.querySelectorAll(".sbRvB").forEach(x=>x.remove());
+document.querySelectorAll(".testi-row,.dt-testi-grid").forEach(c=>{const d=document.createElement("div");d.className="sbRvB";d.innerHTML=`<button>${myRev?"تعديل تقييمي":"✍️ اكتب تقييمك"}</button>`;d.firstChild.onclick=reviewForm;c.after(d)});
+if(revs.length){const avg=(revs.reduce((a,r)=>a+(r.rating|0),0)/revs.length).toFixed(1);document.querySelectorAll(".sbAvg").forEach(e=>e.textContent=avg)}}
+let pick=0;
+function reviewForm(){if(!user){showAuth();return toast("سجّل دخولك أولاً لتكتب تقييمك","fa-user")}pick=myRev?.rating||0;
+open(`<div style="font-weight:800;font-size:18px;text-align:center">قيّم تجربتك معنا</div><div class="sbStar">${[1,2,3,4,5].map(i=>`<button data-s="${i}" class="${i<=pick?"on":""}"><i class="fa-solid fa-star"></i></button>`).join("")}</div><textarea id="sbRt" rows="4" maxlength="300" placeholder="اكتب رأيك بصراحة (300 حرف)">${esc(myRev?.text||"")}</textarea><div class="sbE" id="sbRe"></div><button class="sbB" id="sbRs">${myRev?"حفظ التعديل":"نشر التقييم"}</button><div style="font-size:11px;color:var(--ink3);text-align:center;margin-top:8px">سيظهر تقييمك للجميع باسمك: ${esc(user.displayName||"")}</div>`);
+B.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{pick=+b.dataset.s;B.querySelectorAll("[data-s]").forEach(x=>x.classList.toggle("on",+x.dataset.s<=pick))});
+$("#sbRs").onclick=async()=>{const t=$("#sbRt").value.trim();if(!pick)return $("#sbRe").textContent="اختر عدد النجوم";if(t.length<5)return $("#sbRe").textContent="اكتب تعليقاً (5 أحرف على الأقل)";
+try{const d={uid:user.uid,name:user.displayName||(user.email||"عميل").split("@")[0],photo:user.photoURL||"",rating:pick,text:t,updatedAt:serverTimestamp()};if(!myRev)d.createdAt=serverTimestamp();await setDoc(doc(db,"reviews",user.uid),d,{merge:true});M.classList.remove("on");toast("شكراً! تم نشر تقييمك","fa-circle-check")}catch(e){console.error(e);$("#sbRe").textContent="تعذر النشر، حاول مرة أخرى"}}}
+onAuthStateChanged(auth,u=>{myRev=u?revs.find(r=>r.id===u.uid)||null:null;drawRevs()});
+
+// ---- حفظ الطلب عند الإرسال (إن كان مسجلاً)
+function wrap(fn,ids,svc,pkg){const o=window[fn];if(!o)return;window[fn]=async function(){try{const v=i=>document.getElementById(i)?.value.trim(),n=v(ids[0]),p=v(ids[1]),t=v(ids[2]),k=pkg();if(user&&n&&p&&k){await addDoc(collection(db,"orders"),{uid:user.uid,service:SVCS[svc()].title,package:k.n,price:k.p||"",name:n,phone:p,note:t||"",status:"new",createdAt:serverTimestamp()})}}catch(e){console.error(e)}return o.apply(this,arguments)}}
+try{wrap("sendWA",["ordName","ordPhone","ordNote"],()=>curSvcId,()=>selPkg);wrap("sendWADesktop",["dtOrdName","dtOrdPhone","dtOrdNote"],()=>dtCurSvcId,()=>dtSelPkg)}catch(e){}
 </script>
 </body>
 </html>
